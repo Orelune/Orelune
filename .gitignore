@@ -1,0 +1,18 @@
+# NODE & VITE
+node_modules
+dist
+.vite
+*.log
+
+# TAURI & RUST
+src-tauri/target
+src-tauri/gen
+
+# ENVIRONMENT FILES
+.env
+.env.*
+
+# EDITORS & OS
+.idea
+.DS_Store
+Thumbs.db

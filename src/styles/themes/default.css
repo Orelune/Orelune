@@ -1,0 +1,74 @@
+/* DEFAULT THEME (60-30-10: MIDNIGHT / SLATE / VIOLET) ------------------------------------------------------------------------------------------- */
+:root,
+[data-theme="default"] {
+    /* Browser Native Controls --------------------------------------------- */
+    color-scheme: dark;
+
+    /* 60% Dominant Surface (Main Canvas) ---------------------------------- */
+    --bg-canvas: #0a0c12;
+
+    /* 30% Secondary Surfaces (Shell, Panels, Cards, Inputs & States) ------ */
+    --bg-surface: #10131b;
+    --bg-elevated: #161a24;
+    --bg-subtle: #1c212d;
+    --bg-hover: #232940;
+    --bg-active: #2b3350;
+    --bg-disabled: #0e1017;
+
+    /* Typography & Foregrounds -------------------------------------------- */
+    --text-primary: #eef0f8;
+    --text-secondary: #a6adc2;
+    --text-muted: #7a8199;
+    --text-disabled: #4b5166;
+    --text-on-accent: #0a0c12;
+
+    /* Borders & Dividers -------------------------------------------------- */
+    --border-subtle: #181c28;
+    --border-default: #272d3f;
+    --border-strong: #3b4460;
+    --border-focus: #8f7cff;
+
+    /* 10% Brand Accent (Electric Violet) ---------------------------------- */
+    --accent-primary: #8f7cff;
+    --accent-hover: #a393ff;
+    --accent-active: #7a66f0;
+    --accent-subtle: #1a1736;
+    --accent-border: #413785;
+
+    /* Accent Secondary & Effects ------------------------------------------ */
+    --accent-secondary: #3ddcff;
+    --accent-gradient: linear-gradient(135deg, #8f7cff 0%, #3ddcff 100%);
+    --glow-soft: #8f7cff1f;
+    --glow-strong: #8f7cff40;
+
+    /* Indications: Success ------------------------------------------------ */
+    --status-success: #34d399;
+    --status-success-bg: #0f2620;
+    --status-success-border: #1c4d3d;
+    --status-success-text: #6ee7b7;
+
+    /* Indications: Warning ------------------------------------------------ */
+    --status-warning: #fbbf24;
+    --status-warning-bg: #2a2210;
+    --status-warning-border: #574616;
+    --status-warning-text: #fcd34d;
+
+    /* Indications: Danger / Error ----------------------------------------- */
+    --status-danger: #f87171;
+    --status-danger-bg: #2b1416;
+    --status-danger-border: #5a2529;
+    --status-danger-text: #fca5a5;
+
+    /* Indications: Info (Muted Amethyst) ---------------------------------- */
+    --status-info: #5eb4ff;
+    --status-info-bg: #10202e;
+    --status-info-border: #1f4768;
+    --status-info-text: #9acfff;
+
+    /* UI Chrome: Selection & Scrollbars ----------------------------------- */
+    --selection-bg: #2f2766;
+    --selection-text: #eef0f8;
+    --scrollbar-track: #0a0c12;
+    --scrollbar-thumb: #272d3f;
+    --scrollbar-thumb-hover: #3b4460;
+}
