@@ -78,7 +78,7 @@
 
     /* Layout Dimensions --------------------------------------------------- */
     --header-height: 3rem;        /* 48px */
-    --titlebar-height: 2.25rem;   /* 36px */
+    --titlebar-height: 2.5rem;    /* 40px */
     --sidebar-width: 15rem;       /* 240px */
     --container-sm: 40rem;        /* 640px */
     --container-md: 48rem;        /* 768px */

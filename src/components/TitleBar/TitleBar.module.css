@@ -1,0 +1,96 @@
+/* TITLE BAR ------------------------------------------------------------------------------------------------------------------------------------- */
+.titleBar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    flex-shrink: 0;
+    height: var(--titlebar-height);
+    padding-left: var(--space-3);
+    background-color: var(--bg-surface);
+    border-bottom: var(--border-thin) solid var(--border-subtle);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* BRAND ----------------------------------------------------------------------------------------------------------------------------------------- */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    height: 100%;
+}
+
+.logo {
+    width: var(--space-4);
+    height: var(--space-4);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.title {
+    overflow: hidden;
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    letter-spacing: var(--tracking-normal);
+    color: var(--text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* CENTER SLOT ----------------------------------------------------------------------------------------------------------------------------------- */
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-width: 0;
+}
+
+.centerContent {
+    display: flex;
+    align-items: center;
+}
+
+/* WINDOW CONTROLS ------------------------------------------------------------------------------------------------------------------------------- */
+.controls {
+    display: flex;
+    align-items: stretch;
+    justify-self: end;
+    height: 100%;
+}
+
+.control {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    color: var(--text-secondary);
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+}
+
+.control:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.control:active {
+    background-color: var(--bg-active);
+}
+
+.control:focus-visible {
+    outline: var(--border-thin) solid var(--border-focus);
+    outline-offset: -2px;
+}
+
+.close:hover {
+    background-color: #c42b1c;
+    color: #ffffff;
+}
+
+.close:active {
+    background-color: #a82315;
+    color: #ffffff;
+}

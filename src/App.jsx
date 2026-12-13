@@ -3,5 +3,9 @@ import AppShell from "./layouts/AppShell/AppShell.jsx"
 
 // APPLICATION -------------------------------------------------------------------------------------------------------------------------------------|
 export default function App() {
-    
+    return (
+        <AppShell>
+            
+        </AppShell>
+    )
 }
