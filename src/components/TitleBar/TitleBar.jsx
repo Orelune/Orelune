@@ -19,8 +19,8 @@ export default function TitleBar({ children }) {
     const maximizeLabel = maximized ? "Restore" : "Maximize"
 
     return (
-        <header className = {styles.titleBar}>
-            {/* Brand area */} 
+        <header className = {styles.titleBar} data-tauri-drag-region>
+            {/* Brand area */}
             <div className = {styles.brand} data-tauri-drag-region>
                 <img className = {styles.logo} src = "/favicon.svg" alt = "" draggable = {false} />
                 <span className = {styles.title}>{APP_NAME}</span>
@@ -38,7 +38,6 @@ export default function TitleBar({ children }) {
                     type = "button"
                     className = {styles.control}
                     onClick = {minimizeWindow}
-                    title = "Minimize"
                     aria-label = "Minimize"
                 >
                     <MinimizeIcon />
@@ -49,7 +48,6 @@ export default function TitleBar({ children }) {
                     type = "button"
                     className = {styles.control}
                     onClick = {toggleMaximizeWindow}
-                    title = {maximizeLabel}
                     aria-label = {maximizeLabel}
                 >
                     {maximized ? <RestoreIcon /> : <MaximizeIcon />}
@@ -60,7 +58,6 @@ export default function TitleBar({ children }) {
                     type = "button"
                     className = {`${styles.control} ${styles.close}`}
                     onClick = {closeWindow}
-                    title = "Close"
                     aria-label = "Close"
                 >
                     <CloseIcon />
