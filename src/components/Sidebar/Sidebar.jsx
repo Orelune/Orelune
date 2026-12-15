@@ -13,7 +13,8 @@ export default function Sidebar({
     className = ""
 }) {
     const classes = [styles.sidebar, className].filter(Boolean).join(" ")
-    const inlineStyle = width ? { "--sidebar-width": width } : undefined
+    const resolvedWidth = typeof width === "number" ? `${width}px` : width
+    const inlineStyle = resolvedWidth ? { "--sidebar-width": resolvedWidth } : undefined
 
     return (
         <aside className = {classes} style = {inlineStyle} aria-label = {ariaLabel}>

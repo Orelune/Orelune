@@ -2,7 +2,6 @@
 .layout {
     --pane-gap: 4px;
     --pane-header-height: 2.125rem;
-    --sidebar-width: clamp(13.5rem, 17.5vw, 15.75rem);
 
     display: flex;
     flex-direction: column;
@@ -19,24 +18,51 @@
     position: relative;
     display: flex;
     flex: 1;
-    gap: var(--pane-gap);
     padding: var(--pane-gap);
     min-width: 0;
     min-height: 0;
 }
 
-.workbench::after {
+/* HORIZONTAL SIDEBAR RESIZE HANDLE -------------------------------------------------------------------------------------------------------------- */
+.resizeHandle {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--pane-gap);
+    cursor: col-resize;
+    touch-action: none;
+    outline: none;
+}
+
+.resizeHandle::before {
+    content: "";
+    position: absolute;
+    inset: 0 -3px;
+    z-index: var(--z-raised);
+}
+
+.resizeHandle::after {
     content: "";
     position: absolute;
     top: 50%;
-    left: calc(var(--pane-gap) + var(--sidebar-width) + 1px);
+    left: 50%;
     width: 2px;
     height: 1.5rem;
     border-radius: var(--radius-full);
     background-color: var(--border-default);
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%);
     opacity: 0.65;
-    pointer-events: none;
+    transition:
+        height var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        opacity var(--duration-fast) var(--ease-standard);
+}
+
+.resizeHandle:hover::after,
+.resizeHandle:focus-visible::after,
+.resizeHandle[data-resizing="true"]::after {
+    height: 2.75rem;
+    background-color: var(--accent-primary);
+    opacity: 1;
 }
 
 @keyframes layoutReveal {
@@ -48,9 +74,11 @@
     }
 }
 
+/* RESPONSIVE BREAKPOINTS ------------------------------------------------------------------------------------------------------------------------ */
 @media (max-width: 640px) {
     .workbench {
         flex-direction: column;
+        gap: var(--pane-gap);
     }
 
     .workbench .sidebar {
@@ -58,7 +86,7 @@
         height: 8rem;
     }
 
-    .workbench::after {
+    .resizeHandle {
         display: none;
     }
 }
@@ -66,5 +94,9 @@
 @media (prefers-reduced-motion: reduce) {
     .layout {
         animation: none !important;
+    }
+
+    .resizeHandle::after {
+        transition: none;
     }
 }
