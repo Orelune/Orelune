@@ -1,0 +1,41 @@
+/* WORKSPACE PRIMITIVE --------------------------------------------------------------------------------------------------------------------------- */
+.workspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--bg-canvas);
+    border: var(--border-thin) solid rgba(39, 45, 63, 0.78);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* WORKSPACE SLOTS ------------------------------------------------------------------------------------------------------------------------------- */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-shrink: 0;
+    height: var(--pane-header-height, 2.125rem);
+    padding: 0 var(--space-4);
+    background-color: rgba(16, 19, 27, 0.6);
+    border-bottom: var(--border-thin) solid rgba(39, 45, 63, 0.55);
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--space-4);
+}
+
+.footer {
+    flex-shrink: 0;
+    padding: var(--space-2) var(--space-4);
+    border-top: var(--border-thin) solid var(--border-subtle);
+}

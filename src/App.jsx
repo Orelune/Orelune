@@ -3,6 +3,7 @@ import { useState } from "react"
 
 // LAYOUTS -----------------------------------------------------------------------------------------------------------------------------------------|
 import AppShell from "./layouts/AppShell/AppShell.jsx"
+import ChatLayout from "./layouts/ChatLayout/ChatLayout.jsx"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
 import SplashScreen from "./components/SplashScreen/SplashScreen.jsx"
@@ -13,7 +14,11 @@ export default function App() {
 
     return (
         <AppShell>
-            {!splashDone && <SplashScreen onComplete = {() => setSplashDone(true)} />}
+            {!splashDone ? (
+                <SplashScreen onComplete = {() => setSplashDone(true)} />
+            ) : (
+                <ChatLayout />
+            )}
         </AppShell>
     )
 }
