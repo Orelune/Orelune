@@ -1,9 +1,6 @@
 // HOOKS -------------------------------------------------------------------------------------------------------------------------------------------|
 import { useMaximized } from "../../hooks/useMaximized.js"
 
-// CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
-import { APP_NAME } from "../../config/app.js"
-
 // LIB ---------------------------------------------------------------------------------------------------------------------------------------------|
 import { closeWindow, minimizeWindow, toggleMaximizeWindow } from "../../lib/window.js"
 
@@ -20,11 +17,8 @@ export default function TitleBar({ children }) {
 
     return (
         <header className = {styles.titleBar} data-tauri-drag-region>
-            {/* Brand area */}
-            <div className = {styles.brand} data-tauri-drag-region>
-                <img className = {styles.logo} src = "/favicon.svg" alt = "" draggable = {false} />
-                <span className = {styles.title}>{APP_NAME}</span>
-            </div>
+            {/* Left draggable spacer */}
+            <div className = {styles.left} data-tauri-drag-region />
 
             {/* Center slot (draggable) */}
             <div className = {styles.center} data-tauri-drag-region>
