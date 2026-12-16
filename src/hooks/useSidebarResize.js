@@ -16,7 +16,8 @@ export function useSidebarResize({
     minWidth = 180,
     maxWidth = 360,
     minContentWidth = 320,
-    step = 12
+    step = 12,
+    disabled = false
 } = {}) {
     const workbenchRef = useRef(null)
     const dragRef = useRef(null)
@@ -55,7 +56,7 @@ export function useSidebarResize({
     }, [resizing])
 
     const handlePointerDown = (event) => {
-        if (event.button !== 0) {
+        if (disabled || event.button !== 0) {
             return
         }
         event.preventDefault()
@@ -83,6 +84,9 @@ export function useSidebarResize({
     }
 
     const handleKeyDown = (event) => {
+        if (disabled) {
+            return
+        }
         if (event.key === "ArrowLeft") {
             event.preventDefault()
             updateWidth(width - step)
@@ -106,14 +110,16 @@ export function useSidebarResize({
             "aria-valuemin": minWidth,
             "aria-valuemax": maxWidth,
             "aria-valuenow": width,
-            tabIndex: 0,
+            "aria-hidden": disabled || undefined,
+            tabIndex: disabled ? -1 : 0,
             "data-resizing": resizing || undefined,
+            "data-disabled": disabled || undefined,
             onPointerDown: handlePointerDown,
             onPointerMove: handlePointerMove,
             onPointerUp: endDrag,
             onPointerCancel: endDrag,
             onLostPointerCapture: endDrag,
-            onDoubleClick: () => updateWidth(defaultWidth),
+            onDoubleClick: disabled ? undefined : () => updateWidth(defaultWidth),
             onKeyDown: handleKeyDown
         }
     }

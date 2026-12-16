@@ -10,18 +10,127 @@
     border: var(--border-thin) solid rgba(39, 45, 63, 0.78);
     border-radius: 6px;
     overflow: hidden;
+    transition: width var(--duration-normal) var(--ease-standard);
+}
+
+.sidebar[data-resizing="true"] {
+    transition: none;
+}
+
+.sidebar[data-collapsed="true"] {
+    width: var(--sidebar-collapsed-width, 3rem);
 }
 
 /* SIDEBAR SLOTS --------------------------------------------------------------------------------------------------------------------------------- */
 .header {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
     flex-shrink: 0;
-    height: var(--pane-header-height, 2.125rem);
-    padding: 0 var(--space-3);
+    height: var(--pane-header-height, 3rem);
+    padding: 0 6px;
     border-bottom: var(--border-thin) solid rgba(39, 45, 63, 0.55);
+}
+
+.title {
+    position: absolute;
+    left: var(--space-3);
+    right: 3rem;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        transform var(--duration-normal) var(--ease-standard);
+}
+
+.sidebar[data-collapsed="true"] .title {
+    opacity: 0;
+    transform: translateX(-6px);
+}
+
+.toggleButton {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.toggleButton:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.toggleButton:active {
+    background-color: var(--bg-active);
+    transform: scale(0.94);
+}
+
+.toggleButton:focus-visible {
+    outline: var(--border-thin) solid var(--border-focus);
+    outline-offset: 1px;
+}
+
+.toggleIcon,
+.toggleLogo {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.toggleIcon {
+    display: grid;
+    place-items: center;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.toggleLogo {
+    width: 1.5rem;
+    height: 1.5rem;
+    opacity: 0;
+    transform: scale(0.84);
+}
+
+.sidebar[data-collapsed="true"] .toggleIcon {
+    opacity: 0;
+    transform: scale(0.84);
+}
+
+.sidebar[data-collapsed="true"] .toggleLogo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.sidebar[data-collapsed="true"] .toggleButton:hover .toggleIcon,
+.sidebar[data-collapsed="true"] .toggleButton:focus-visible .toggleIcon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.sidebar[data-collapsed="true"] .toggleButton:hover .toggleLogo,
+.sidebar[data-collapsed="true"] .toggleButton:focus-visible .toggleLogo {
+    opacity: 0;
+    transform: scale(0.84);
 }
 
 .body {
@@ -31,6 +140,7 @@
     min-height: 0;
     overflow-y: auto;
     padding: var(--space-2);
+    transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 .footer {
@@ -40,4 +150,25 @@
     min-height: 2.25rem;
     padding: 0 var(--space-3);
     border-top: var(--border-thin) solid var(--border-subtle);
+    transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.sidebar[data-collapsed="true"] .body,
+.sidebar[data-collapsed="true"] .footer {
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* ACCESSIBILITY --------------------------------------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .title,
+    .toggleButton,
+    .toggleIcon,
+    .toggleLogo,
+    .body,
+    .footer {
+        transition: none;
+    }
 }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+    <defs>
+        <linearGradient id="brand" x1="8" y1="6" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#8f7cff" />
+            <stop offset="1" stop-color="#3ddcff" />
+        </linearGradient>
+
+        <linearGradient id="brandReverse" x1="42" y1="6" x2="8" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a393ff" />
+            <stop offset="1" stop-color="#3ddcff" />
+        </linearGradient>
+
+        <radialGradient id="core" cx="25" cy="25" r="4.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.45" stop-color="#3ddcff" />
+            <stop offset="1" stop-color="#8f7cff" />
+        </radialGradient>
+    </defs>
+
+    <!-- Outer hexagon -->
+    <path
+        d="M25 4.5 L43 14.75 L43 35.25 L25 45.5 L7 35.25 L7 14.75 Z"
+        stroke="url(#brand)"
+        stroke-width="3.4"
+        stroke-linejoin="round"
+    />
+
+    <!-- Inner hexagon -->
+    <path
+        d="M25 12.3 L36 18.65 L36 31.35 L25 37.7 L14 31.35 L14 18.65 Z"
+        fill="#1a1736"
+        fill-opacity="0.72"
+        stroke="url(#brandReverse)"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+    />
+
+    <!-- Facet fills -->
+    <path d="M25 25 L25 12.3 L36 18.65 Z" fill="#8f7cff" fill-opacity="0.34" />
+    <path d="M25 25 L36 31.35 L25 37.7 Z" fill="#3ddcff" fill-opacity="0.26" />
+    <path d="M25 25 L14 31.35 L14 18.65 Z" fill="#a393ff" fill-opacity="0.22" />
+
+    <!-- Facet lines -->
+    <path
+        d="M25 25 L25 12.3 M25 25 L36 31.35 M25 25 L14 31.35"
+        stroke="url(#brand)"
+        stroke-width="2.2"
+        stroke-linecap="round"
+    />
+
+    <!-- Crisp core -->
+    <circle cx="25" cy="25" r="4.3" fill="url(#core)" />
+    <circle cx="25" cy="25" r="1.8" fill="#ffffff" />
+</svg>
