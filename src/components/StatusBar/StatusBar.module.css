@@ -9,7 +9,7 @@
     height: 1.75rem;
     padding: 0 var(--space-3);
     background-color: var(--bg-surface);
-    border-top: var(--border-thin) solid rgba(39, 45, 63, 0.78);
+    border-top: var(--border-pane);
     border-radius: 0;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
@@ -19,20 +19,8 @@
     -webkit-user-select: none;
 }
 
-.left {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-}
-
-.center {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-}
-
+.left,
+.center,
 .right {
     display: flex;
     align-items: center;

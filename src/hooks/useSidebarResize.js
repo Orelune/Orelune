@@ -24,36 +24,19 @@ export function useSidebarResize({
     const [width, setWidth] = useState(defaultWidth)
     const [resizing, setResizing] = useState(false)
 
-    const updateWidth = useCallback((nextWidth) => {
+    const clamp = useCallback((value) => {
         const containerWidth = workbenchRef.current?.clientWidth ?? 0
-        setWidth(clampWidth(nextWidth, containerWidth, minWidth, maxWidth, minContentWidth))
+        return clampWidth(value, containerWidth, minWidth, maxWidth, minContentWidth)
     }, [minWidth, maxWidth, minContentWidth])
 
+    const updateWidth = (nextWidth) => setWidth(clamp(nextWidth))
+
     useEffect(() => {
-        const handleResize = () => {
-            const containerWidth = workbenchRef.current?.clientWidth ?? 0
-            setWidth((prev) => clampWidth(prev, containerWidth, minWidth, maxWidth, minContentWidth))
-        }
+        const handleResize = () => setWidth((prev) => clamp(prev))
 
         window.addEventListener("resize", handleResize)
         return () => window.removeEventListener("resize", handleResize)
-    }, [minWidth, maxWidth, minContentWidth])
-
-    useEffect(() => {
-        if (!resizing) {
-            return undefined
-        }
-
-        const prevCursor = document.body.style.cursor
-        const prevUserSelect = document.body.style.userSelect
-        document.body.style.cursor = "col-resize"
-        document.body.style.userSelect = "none"
-
-        return () => {
-            document.body.style.cursor = prevCursor
-            document.body.style.userSelect = prevUserSelect
-        }
-    }, [resizing])
+    }, [clamp])
 
     const handlePointerDown = (event) => {
         if (disabled || event.button !== 0) {
@@ -61,25 +44,29 @@ export function useSidebarResize({
         }
         event.preventDefault()
         event.currentTarget.setPointerCapture(event.pointerId)
-        dragRef.current = { startX: event.clientX, startWidth: width }
+        dragRef.current = { startX: event.clientX, startWidth: width, width }
         setResizing(true)
     }
 
     const handlePointerMove = (event) => {
-        if (!dragRef.current) {
+        const drag = dragRef.current
+        if (!drag) {
             return
         }
-        updateWidth(dragRef.current.startWidth + (event.clientX - dragRef.current.startX))
+        drag.width = clamp(drag.startWidth + (event.clientX - drag.startX))
+        workbenchRef.current?.style.setProperty("--sidebar-width", `${drag.width}px`)
     }
 
     const endDrag = (event) => {
-        if (!dragRef.current) {
+        const drag = dragRef.current
+        if (!drag) {
             return
         }
         if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
             event.currentTarget.releasePointerCapture(event.pointerId)
         }
         dragRef.current = null
+        setWidth(drag.width)
         setResizing(false)
     }
 
@@ -100,9 +87,9 @@ export function useSidebarResize({
     }
 
     return {
-        width,
         resizing,
         workbenchRef,
+        workbenchStyle: { "--sidebar-width": `${width}px` },
         separatorProps: {
             role: "separator",
             "aria-orientation": "vertical",

@@ -18,16 +18,14 @@ import styles from "./ChatLayout.module.css"
 // CHAT LAYOUT -------------------------------------------------------------------------------------------------------------------------------------|
 export default function ChatLayout() {
     const [collapsed, setCollapsed] = useState(false)
-    const { width, resizing, workbenchRef, separatorProps } = useSidebarResize({ disabled: collapsed })
+    const { resizing, workbenchRef, workbenchStyle, separatorProps } = useSidebarResize({ disabled: collapsed })
 
     return (
         <div className = {styles.layout}>
-            <div ref = {workbenchRef} className = {styles.workbench}>
+            <div ref = {workbenchRef} style = {workbenchStyle} className = {styles.workbench}>
                 <Sidebar
-                    className = {styles.sidebar}
                     title = {APP_NAME}
                     logoSrc = "/logo.svg"
-                    width = {width}
                     collapsed = {collapsed}
                     resizing = {resizing}
                     onToggleCollapse = {() => setCollapsed((prev) => !prev)}

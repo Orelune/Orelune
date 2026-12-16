@@ -6,6 +6,7 @@
 
     /* 60% Dominant Surface (Main Canvas) ---------------------------------- */
     --bg-canvas: #0a0c12;
+    --bg-void: #07090e;
 
     /* 30% Secondary Surfaces (Shell, Panels, Cards, Inputs & States) ------ */
     --bg-surface: #10131b;
@@ -14,6 +15,7 @@
     --bg-hover: #232940;
     --bg-active: #2b3350;
     --bg-disabled: #0e1017;
+    --bg-pane-header: rgba(16, 19, 27, 0.6);
 
     /* Typography & Foregrounds -------------------------------------------- */
     --text-primary: #eef0f8;
@@ -27,6 +29,8 @@
     --border-default: #272d3f;
     --border-strong: #3b4460;
     --border-focus: #8f7cff;
+    --border-pane: rgba(39, 45, 63, 0.78);
+    --border-pane-soft: rgba(39, 45, 63, 0.55);
 
     /* 10% Brand Accent (Electric Violet) ---------------------------------- */
     --accent-primary: #8f7cff;

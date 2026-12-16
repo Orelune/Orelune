@@ -56,6 +56,7 @@
     --radius-lg: 12px;
     --radius-xl: 16px;
     --radius-full: 9999px;
+    --radius-pane: 6px;
 
     /* Border Widths ------------------------------------------------------- */
     --border-thin: 1px;

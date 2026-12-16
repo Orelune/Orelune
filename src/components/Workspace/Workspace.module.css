@@ -6,8 +6,8 @@
     min-width: 0;
     min-height: 0;
     background-color: var(--bg-canvas);
-    border: var(--border-thin) solid rgba(39, 45, 63, 0.78);
-    border-radius: 6px;
+    border: var(--border-thin) solid var(--border-pane);
+    border-radius: var(--radius-pane);
     overflow: hidden;
 }
 
@@ -18,10 +18,10 @@
     justify-content: space-between;
     gap: var(--space-3);
     flex-shrink: 0;
-    height: var(--pane-header-height, 2.125rem);
+    height: var(--header-height);
     padding: 0 var(--space-4);
-    background-color: rgba(16, 19, 27, 0.6);
-    border-bottom: var(--border-thin) solid rgba(39, 45, 63, 0.55);
+    background-color: var(--bg-pane-header);
+    border-bottom: var(--border-thin) solid var(--border-pane-soft);
 }
 
 .body {
