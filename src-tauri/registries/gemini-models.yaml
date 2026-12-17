@@ -1,0 +1,402 @@
+# GOOGLE GEMINI MODEL CATALOGUE ====================================================================================================================|
+#
+# Purpose:
+#   Central, manually maintained catalogue of Gemini models.
+#   Used for model selection, UI rendering and capability detection.
+#
+# Official documentation:
+#   https://aistudio.google.com/docs/models
+#
+# Last reviewed: 16-12-2026
+# Schema version: 1.0.0
+#
+# Value conventions:
+#   true  = Explicitly supported
+#   false = Explicitly unsupported
+#   null  = Undocumented / unavailable / not applicable
+#   []    = No documented values
+#
+# IMPORTANT:
+#   1. Maintain identical common fields across all models.
+#   2. Never assume null means unsupported.
+#   3. Keep specialized capabilities separate.
+#   4. Never store pricing information here.
+#
+# ==================================================================================================================================================|
+
+schema_version: "1.0.0"
+
+metadata:
+  name: "Google Gemini Models"
+  provider: "Google"
+  documentation: "https://aistudio.google.com/docs/models"
+  last_reviewed: "16-12-2026"
+
+# GEMINI 4 FAMILY ==================================================================================================================================|
+gemini_4:
+
+  # GEMINI 4 CARBON MODEL
+  gemini_4_carbon:
+    name: "Gemini 4 Carbon"
+    model_id: "gemini-4-carbon"
+    family: "Gemini 4"
+    status: "stable"
+
+    tier: "paid"
+    description: "Most capable reasoning model for complex software engineering, mathematical and scientific problem solving, factual accuracy, and autonomous multi-step agents."
+
+    documentation: "https://aistudio.google.com/docs/models/gemini-4-carbon"
+    model_card: "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+
+    modalities:
+      input:
+        - text
+        - image
+        - video
+        - audio
+        - pdf
+
+      output:
+        - text
+
+    limits:
+      context_tokens: 1048576
+      max_output_tokens: 65536
+      long_decode_max_output_tokens: 1048576
+
+    capabilities:
+      agentic_video_understanding: true
+      audio_generation: false
+      code_execution: true
+      computer_use: true
+
+      context_caching: true
+      implicit_context_caching: true
+      explicit_context_caching: false
+
+      file_search: true
+      function_calling: true
+
+      google_maps_grounding: true
+      google_search_grounding: true
+
+      image_input: true
+      image_generation: false
+
+      live_api: false
+      structured_outputs: true
+
+      thinking: true
+      thinking_levels:
+        - low
+        - medium
+        - high
+
+      tool_retrieval: true
+      tool_retrieval_status: "preview"
+
+      url_context: true
+
+    specialized_capabilities: null
+
+    consumption:
+      batch_api: true
+      flex_inference: true
+      priority_inference: true
+
+  # GEMINI 4 NEON MODEL
+  gemini_4_neon:
+    name: "Gemini 4 Neon"
+    model_id: "gemini-4-neon"
+    family: "Gemini 4"
+    status: "stable"
+
+    tier: "paid"
+    description: "Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows."
+
+    documentation: "https://aistudio.google.com/docs/models/gemini-4-neon"
+    model_card: "https://deepmind.google/models/model-cards/gemini-4-neon/"
+
+    modalities:
+      input:
+        - text
+        - image
+        - video
+        - audio
+        - pdf
+
+      output:
+        - text
+
+    limits:
+      context_tokens: 1048576
+      max_output_tokens: 65536
+      long_decode_max_output_tokens: 1048576
+
+    capabilities:
+      agentic_video_understanding: true
+      audio_generation: false
+      code_execution: true
+      computer_use: true
+
+      context_caching: true
+      implicit_context_caching: true
+      explicit_context_caching: false
+
+      file_search: true
+      function_calling: true
+
+      google_maps_grounding: true
+      google_search_grounding: true
+
+      image_input: true
+      image_generation: false
+
+      live_api: false
+      structured_outputs: true
+
+      thinking: true
+      thinking_levels:
+        - low
+        - medium
+        - high
+        - xhigh
+
+      tool_retrieval: true
+      tool_retrieval_status: "preview"
+
+      url_context: true
+
+    specialized_capabilities: null
+
+    consumption:
+      batch_api: true
+      flex_inference: true
+      priority_inference: true
+
+  # GEMINI 4 HYDROGEN MODEL
+  gemini_4_hydrogen:
+    name: "Gemini 4 Hydrogen"
+    model_id: "gemini-4-hydrogen"
+    family: "Gemini 4"
+    status: "stable"
+
+    tier: "freemium"
+    description: "Efficient model for everyday coding and agentic workflows."
+
+    documentation: "https://aistudio.google.com/docs/models/gemini-4-hydrogen"
+    model_card: "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+
+    modalities:
+      input:
+        - text
+        - image
+        - video
+        - audio
+        - pdf
+
+      output:
+        - text
+
+    limits:
+      context_tokens: 1048576
+      max_output_tokens: 65536
+      long_decode_max_output_tokens: 1048576
+
+    capabilities:
+      agentic_video_understanding: true
+      audio_generation: false
+      code_execution: true
+      computer_use: true
+
+      context_caching: true
+      implicit_context_caching: true
+      explicit_context_caching: false
+
+      file_search: true
+      function_calling: true
+
+      google_maps_grounding: true
+      google_search_grounding: true
+
+      image_input: true
+      image_generation: false
+
+      live_api: false
+      structured_outputs: true
+
+      thinking: true
+      thinking_levels:
+        - low
+        - medium
+        - high
+        - xhigh
+
+      tool_retrieval: true
+      tool_retrieval_status: "preview"
+
+      url_context: true
+
+    specialized_capabilities: null
+
+    consumption:
+      batch_api: true
+      flex_inference: true
+      priority_inference: true
+
+# GEMINI 3 FAMILY ==================================================================================================================================|
+gemini_3:
+
+  # GEMINI 3.8 MODEL
+  gemini_3_8_flash:
+    name: "Gemini 3.8 Flash"
+    model_id: "gemini-3.8-flash"
+    family: "Gemini 3"
+    status: "stable"
+
+    tier: "freemium"
+    description: "Previous-generation Flash model for software engineering, autonomous agents, and complex enterprise workflows."
+
+    documentation: "https://aistudio.google.com/docs/models/gemini-3.8-flash"
+    model_card: "https://deepmind.google/models/model-cards/gemini-3-8-flash/"
+
+    modalities:
+      input:
+        - text
+        - image
+        - video
+        - audio
+        - pdf
+
+      output:
+        - text
+
+    limits:
+      context_tokens: 1048576
+      max_output_tokens: 65536
+      long_decode_max_output_tokens: null
+
+    capabilities:
+      agentic_video_understanding: null
+      audio_generation: false
+      code_execution: true
+      computer_use: true
+
+      context_caching: true
+      implicit_context_caching: null
+      explicit_context_caching: null
+
+      file_search: true
+      function_calling: true
+
+      google_maps_grounding: true
+      google_search_grounding: true
+
+      image_input: true
+      image_generation: false
+
+      live_api: false
+      structured_outputs: true
+
+      thinking: true
+      thinking_levels:
+        - low
+        - medium
+        - high
+
+      tool_retrieval: true
+      tool_retrieval_status: "preview"
+
+      url_context: true
+
+    specialized_capabilities: null
+
+    consumption:
+      batch_api: true
+      flex_inference: true
+      priority_inference: true
+
+  # GEMINI 3 IMAGE MODEL
+  nano_banana_3:
+    name: "Nano Banana 3"
+    model_id: "gemini-nano-banana-3"
+    family: "Gemini 3"
+    status: "stable"
+
+    tier: "paid"
+    description: "Specialized image generation and editing model."
+
+    documentation: "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
+    model_card: null
+
+    modalities:
+      input:
+        - text
+        - image
+        - video
+
+      output:
+        - image
+        - text
+
+    limits:
+      context_tokens: 131072
+      max_output_tokens: 65536
+      long_decode_max_output_tokens: null
+
+    capabilities:
+      agentic_video_understanding: null
+      audio_generation: false
+      code_execution: false
+      computer_use: null
+
+      context_caching: false
+      implicit_context_caching: false
+      explicit_context_caching: false
+
+      file_search: false
+      function_calling: false
+
+      google_maps_grounding: false
+      google_search_grounding: true
+
+      image_input: true
+      image_generation: true
+
+      live_api: false
+      structured_outputs: false
+
+      thinking: true
+      thinking_levels:
+        - minimal
+        - medium
+        - high
+
+      tool_retrieval: null
+      tool_retrieval_status: null
+
+      url_context: false
+
+    specialized_capabilities:
+      image:
+        alpha_transparency: true
+        layer_decomposition: true
+        layer_decomposition_min_layers: 3
+        layer_decomposition_max_layers: 6
+        object_segmentation: true
+        hard_mask_editing: true
+        upscaling: true
+
+        output_resolutions:
+          - 1K
+          - 2K
+          - 4K
+          - 8K
+
+        svg_layering: true
+        google_web_and_image_search_grounding: true
+
+    consumption:
+      batch_api: true
+      flex_inference: false
+      priority_inference: false
