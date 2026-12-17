@@ -1,0 +1,267 @@
+/* ONBOARDING LAYOUT ----------------------------------------------------------------------------------------------------------------------------- */
+.onboarding {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: var(--space-6);
+    background-color: var(--bg-canvas);
+    overflow: hidden;
+}
+
+/* STAGE ----------------------------------------------------------------------------------------------------------------------------------------- */
+.stage {
+    position: relative;
+    z-index: var(--z-raised);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+}
+
+/* BRAND ----------------------------------------------------------------------------------------------------------------------------------------- */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    animation: brandReveal 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* CARD ------------------------------------------------------------------------------------------------------------------------------------------ */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: var(--border-thin) solid var(--border-pane);
+    border-radius: var(--radius-pane);
+    padding: var(--space-6);
+    box-shadow: var(--glow-soft);
+    animation: cardReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+/* CARD TITLE ------------------------------------------------------------------------------------------------------------------------------------ */
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* STEPS ----------------------------------------------------------------------------------------------------------------------------------------- */
+.steps {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+.step {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+}
+
+.step.done {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+/* ERROR ----------------------------------------------------------------------------------------------------------------------------------------- */
+.error {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--status-danger-bg);
+    border: var(--border-thin) solid var(--status-danger-border);
+    border-radius: var(--radius-sm);
+    color: var(--status-danger-text);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+}
+
+/* STEP CONTENT ---------------------------------------------------------------------------------------------------------------------------------- */
+.stepContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.stepDescription {
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* FIELD ----------------------------------------------------------------------------------------------------------------------------------------- */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.label {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+}
+
+.input,
+.select {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    background-color: var(--bg-subtle);
+    border: var(--border-thin) solid var(--border-default);
+    border-radius: var(--radius-sm);
+    transition:
+        border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+.input:focus,
+.select:focus {
+    outline: none;
+    border-color: var(--border-focus);
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.input:disabled,
+.select:disabled {
+    background-color: var(--bg-disabled);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+}
+
+.hint {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+/* BUTTON ROW ------------------------------------------------------------------------------------------------------------------------------------ */
+.buttonRow {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-1);
+}
+
+.button,
+.buttonBack {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.button {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+}
+
+.button:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.button:active:not(:disabled) {
+    background-color: var(--accent-active);
+    transform: scale(0.96);
+}
+
+.button:focus-visible {
+    outline: var(--border-thin) solid var(--border-focus);
+    outline-offset: 1px;
+}
+
+.button:disabled {
+    background-color: var(--bg-disabled);
+    color: var(--text-disabled);
+    cursor: not-allowed;
+}
+
+.buttonBack {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: var(--border-thin) solid var(--border-default);
+}
+
+.buttonBack:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+}
+
+.buttonBack:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.buttonBack:focus-visible {
+    outline: var(--border-thin) solid var(--border-focus);
+    outline-offset: 1px;
+}
+
+/* ANIMATIONS ------------------------------------------------------------------------------------------------------------------------------------ */
+@keyframes brandReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* REDUCED MOTION -------------------------------------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .brand,
+    .card,
+    .step,
+    .input,
+    .select,
+    .button,
+    .buttonBack {
+        animation: none !important;
+        transition: none !important;
+    }
+}
