@@ -1,0 +1,22 @@
+# PACKAGE CONFIGURATION ----------------------------------------------------------------------------------------------------------------------------|
+[package]
+name = "orelune-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+build = "src/build.rs"
+default-run = "orelune"
+
+# BINARY CONFIGURATION -----------------------------------------------------------------------------------------------------------------------------|
+[[bin]]
+name = "orelune"
+path = "src/main.rs"
+
+# DEPENDENCIES -------------------------------------------------------------------------------------------------------------------------------------|
+[dependencies]
+tauri.workspace = true
+
+# BUILD DEPENDENCIES -------------------------------------------------------------------------------------------------------------------------------|
+[build-dependencies]
+tauri-build.workspace = true

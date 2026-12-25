@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <path id="ring" fill="none" stroke-width="44"
+          d="M490.0 256.0
+             C490.0 283.2 473.3 309.7 448.6 326.1
+             C424.0 342.5 393.0 348.7 368.6 350.5
+             C344.2 352.3 326.9 351.3 315.0 358.2
+             C303.1 365.1 295.3 380.5 281.5 400.8
+             C267.7 421.0 246.9 444.8 220.4 457.9
+             C193.9 471.0 162.6 472.3 139.0 458.6
+             C115.4 445.0 100.9 417.3 99.0 387.8
+             C97.1 358.2 107.2 328.3 117.9 306.3
+             C128.5 284.2 138.0 269.7 138.0 256.0
+             C138.0 242.3 128.5 227.8 117.9 205.7
+             C107.2 183.7 97.1 153.8 99.0 124.2
+             C100.9 94.7 115.4 67.0 139.0 53.4
+             C162.6 39.7 193.9 41.0 220.4 54.1
+             C246.9 67.2 267.7 91.0 281.5 111.2
+             C295.3 131.5 303.1 146.9 315.0 153.8
+             C326.9 160.7 344.2 159.7 368.6 161.5
+             C393.0 163.3 424.0 169.5 448.6 185.9
+             C473.3 202.3 490.0 228.8 490.0 256.0 Z"/>
+
+    <g id="pair" fill="none">
+      <path d="M364.7 316.3 C365.3 325.7 367.3 337.1 368.6 350.5 C369.9 363.9 370.6 379.3 368.7 395.1"/>
+      <path d="M260.0 483.6 C245.3 478.8 231.6 469.7 220.4 457.9 C209.2 446.1 200.4 431.8 194.0 417.5"/>
+    </g>
+
+    <g id="cuts">
+      <use href="#pair"/>
+      <use href="#pair" transform="rotate(120 256 256)"/>
+      <use href="#pair" transform="rotate(240 256 256)"/>
+    </g>
+
+    <mask id="gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <use href="#cuts" stroke="#000" stroke-width="56"/>
+    </mask>
+
+    <mask id="inside" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <use href="#ring" stroke="#fff"/>
+    </mask>
+  </defs>
+
+  <g>
+    <g transform="rotate(0 256 256)">
+      <g mask="url(#gaps)">
+        <use href="#ring" stroke="#8A3B12"/>
+        <g mask="url(#inside)" stroke="#000" stroke-opacity=".16">
+          <use href="#cuts" stroke-width="78"/>
+          <use href="#cuts" stroke-width="66"/>
+        </g>
+      </g>
+    </g>
+    <g transform="rotate(-40 256 256)">
+      <g mask="url(#gaps)">
+        <use href="#ring" stroke="#C25A18"/>
+        <g mask="url(#inside)" stroke="#000" stroke-opacity=".16">
+          <use href="#cuts" stroke-width="78"/>
+          <use href="#cuts" stroke-width="66"/>
+        </g>
+      </g>
+    </g>
+    <g transform="rotate(-80 256 256)">
+      <g mask="url(#gaps)">
+        <use href="#ring" stroke="#E8913A"/>
+        <g mask="url(#inside)" stroke="#000" stroke-opacity=".16">
+          <use href="#cuts" stroke-width="78"/>
+          <use href="#cuts" stroke-width="66"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
