@@ -1,0 +1,30 @@
+/* SURFACES -------------------------------------------------------------------------------------------------------------------------------------- */
+:root {
+    color-scheme: dark;
+
+    --color-bg: #140E0B;
+    --color-surface: #1D1511;
+    --color-raised: #291E18;
+    --color-overlay: rgb(10 7 5 / 70%);
+    --color-border: #3D2C22;
+    --color-border-strong: #5A4132;
+
+    /* TEXT */ 
+    --color-text: #F4E9E0;
+    --color-text-muted: #AD998A;
+    --color-text-on-accent: #140E0B;
+
+    /* ACCENT */
+    --color-accent: #E8913A;
+    --color-accent-hover: #F5A962;
+    --color-accent-active: #C25A18;
+    --color-accent-subtle: rgb(232 145 58 / 14%);
+    --color-focus: #F5A962;
+    --color-selection: rgb(232 145 58 / 30%);
+
+    /* STATUS */
+    --color-success: #8DBF7A;
+    --color-warning: #E5B84B;
+    --color-danger: #E5675C;
+    --color-info: #7FAFC4;
+}

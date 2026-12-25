@@ -1,0 +1,47 @@
+/* TYPOGRAPHY --------------------------------------------------------------------------------------------------------------------------------------| */
+:root {
+    --font-display: "Bricolage Grotesque Variable", sans-serif;
+    --font-ui: "Schibsted Grotesk Variable", sans-serif;
+    --font-mono: "Martian Mono Variable", monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 700;
+
+    --leading-tight: 1.25;
+    --leading-normal: 1.55;
+
+    /* SPACING */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+
+    /* SHAPE */ 
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --border-width: 1px;
+
+    /* LAYOUT */ 
+    --titlebar-height: 36px;
+    --sidebar-width: 260px;
+    --content-max-width: 48rem;
+
+    /* MOTION AND LAYERS */
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+    --layer-titlebar: 10;
+    --layer-popover: 20;
+    --layer-modal: 30;
+}
