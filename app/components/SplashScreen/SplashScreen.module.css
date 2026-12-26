@@ -1,0 +1,277 @@
+/* SPLASH CANVAS --------------------------------------------------------------------------------------------------------------------------------- */
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-modal);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #231812 0%,
+            var(--color-bg) 56%
+        );
+    opacity: 1;
+    transition: opacity 800ms ease-in-out;
+    user-select: none;
+}
+
+.splash--exiting {
+    animation: orelune-splash-exit 800ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    pointer-events: none;
+}
+
+.splash--exiting .splash-aura {
+    animation: none;
+    opacity: 0;
+    transform: scale(0.82);
+    transition:
+        opacity 800ms ease-in,
+        transform 800ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* AMBIENT AURA ---------------------------------------------------------------------------------------------------------------------------------- */
+.splash-aura {
+    position: absolute;
+    width: min(54vmin, 420px);
+    height: min(54vmin, 420px);
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle,
+            rgb(232 145 58 / 16%) 0%,
+            rgb(194 90 24 / 9%) 30%,
+            rgb(138 59 18 / 3.5%) 52%,
+            transparent 72%
+        );
+    opacity: 0;
+    transform: scale(0.8);
+    animation:
+        orelune-aura-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        orelune-aura-breathe 7s ease-in-out 1.05s infinite;
+    will-change: transform, opacity;
+}
+
+/* MARK STAGE ------------------------------------------------------------------------------------------------------------------------------------ */
+.splash-stage {
+    position: relative;
+    width: min(30vmin, 200px);
+    height: min(30vmin, 200px);
+    pointer-events: none;
+    transition:
+        transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 800ms ease-in;
+}
+
+.splash--exiting .splash-stage {
+    opacity: 0;
+    transform: scale(0.82);
+}
+
+.splash-stage::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle,
+            rgb(6 3 1 / 52%) 0%,
+            rgb(6 3 1 / 20%) 42%,
+            transparent 70%
+        );
+    transform: translateY(7%);
+}
+
+/* LOGO MARK ------------------------------------------------------------------------------------------------------------------------------------- */
+.orelune-mark {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: orelune-mark-in 0.6s ease-out backwards;
+}
+
+.orelune-mark-orbit {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    animation: orelune-mark-orbit 48s linear infinite;
+}
+
+.orelune-ring-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.orelune-ring-layer--0 {
+    animation: orelune-ring-lock-0 1.08s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.orelune-ring-layer--1 {
+    animation: orelune-ring-lock-1 1.08s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+
+.orelune-ring-layer--2 {
+    animation: orelune-ring-lock-2 1.08s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+}
+
+.orelune-ring-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+/* SMOOTH STRIP DRAW-IN -------------------------------------------------------------------------------------------------------------------------- */
+.orelune-strip {
+    fill: none;
+    stroke-width: 44;
+    stroke-linecap: round;
+    stroke-dasharray: 101 101;
+    stroke-dashoffset: 101;
+    opacity: 0;
+}
+
+.orelune-strip--0 {
+    animation: orelune-strip-draw 1s cubic-bezier(0.32, 0.04, 0.22, 1) 0s forwards;
+}
+
+.orelune-strip--1 {
+    animation: orelune-strip-draw 1s cubic-bezier(0.32, 0.04, 0.22, 1) 0.1s forwards;
+}
+
+.orelune-strip--2 {
+    animation: orelune-strip-draw 1s cubic-bezier(0.32, 0.04, 0.22, 1) 0.2s forwards;
+}
+
+/* WOVEN DEPTH SHADOWS --------------------------------------------------------------------------------------------------------------------------- */
+.orelune-depth {
+    opacity: 0;
+}
+
+.orelune-depth--0 {
+    animation: orelune-depth-in 0.62s ease-out 0.42s forwards;
+}
+
+.orelune-depth--1 {
+    animation: orelune-depth-in 0.62s ease-out 0.52s forwards;
+}
+
+.orelune-depth--2 {
+    animation: orelune-depth-in 0.62s ease-out 0.62s forwards;
+}
+
+/* KEYFRAMES ------------------------------------------------------------------------------------------------------------------------------------- */
+@keyframes orelune-splash-exit {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes orelune-aura-in {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+}
+
+@keyframes orelune-aura-breathe {
+    0%, 100% {
+        opacity: 0.85;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.09);
+    }
+}
+
+@keyframes orelune-mark-in {
+    from { opacity: 0; }
+}
+
+@keyframes orelune-mark-orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes orelune-ring-lock-0 {
+    from { transform: rotate(-24deg); }
+    to   { transform: rotate(0deg); }
+}
+
+@keyframes orelune-ring-lock-1 {
+    from { transform: rotate(-18deg); }
+    to   { transform: rotate(0deg); }
+}
+
+@keyframes orelune-ring-lock-2 {
+    from { transform: rotate(-12deg); }
+    to   { transform: rotate(0deg); }
+}
+
+@keyframes orelune-strip-draw {
+    0% {
+        opacity: 0;
+        stroke-dashoffset: 101;
+    }
+    6% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes orelune-depth-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ACCESSIBILITY --------------------------------------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .splash--exiting {
+        animation-duration: 0.01ms;
+    }
+
+    .splash-aura {
+        animation: none;
+        opacity: 0.85;
+        transform: scale(1);
+    }
+
+    .splash,
+    .splash-stage {
+        transition-duration: 0.01ms;
+    }
+
+    .splash--exiting .splash-stage {
+        transform: none;
+    }
+
+    .orelune-mark,
+    .orelune-mark-orbit,
+    .orelune-ring-layer,
+    .orelune-depth {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .orelune-strip {
+        animation: none;
+        opacity: 1;
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+    }
+}
