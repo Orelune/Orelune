@@ -12,6 +12,9 @@ import { CloseIcon, MaximizeIcon, MinimizeIcon, RestoreIcon } from "../Icons/App
 // ASSETS ------------------------------------------------------------------------------------------------------------------------------------------|
 const LOGO_SRC = `${import.meta.env.BASE_URL}logo.svg`
 
+// PLATFORM ----------------------------------------------------------------------------------------------------------------------------------------|
+const IS_DESKTOP = isTauri()
+
 // COMPONENT ---------------------------------------------------------------------------------------------------------------------------------------|
 export default function Titlebar() {
     const [maximized, setMaximized] = useState(false)
@@ -32,6 +35,10 @@ export default function Titlebar() {
             unlisten.then((stop) => stop())
         }
     }, [])
+
+    if (!IS_DESKTOP) {
+        return null
+    }
 
     return (
         <header className = {styles.titlebar} data-tauri-drag-region>
