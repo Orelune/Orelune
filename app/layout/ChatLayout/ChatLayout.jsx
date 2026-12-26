@@ -9,7 +9,7 @@ import Sidebar from "../../components/Sidebar/Sidebar.jsx"
 import Workspace from "../../components/Workspace/Workspace.jsx"
 
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
-const DEFAULT_SIDEBAR_WIDTH = 260
+const DEFAULT_SIDEBAR_WIDTH = 300
 const MIN_SIDEBAR_WIDTH = 180
 const MAX_SIDEBAR_WIDTH = 440
 
