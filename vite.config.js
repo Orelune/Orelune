@@ -25,7 +25,7 @@ export default defineConfig({
 
     define: {
         __APP_NAME__: JSON.stringify(APP_NAME),
-        __APP_VERSION_: JSON.stringify(APP_VERSION)
+        __APP_VERSION__: JSON.stringify(APP_VERSION)
     },
 
     base: "./",
