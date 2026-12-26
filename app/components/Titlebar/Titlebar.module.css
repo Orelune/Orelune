@@ -1,0 +1,49 @@
+/* TITLEBAR -------------------------------------------------------------------------------------------------------------------------------------- */
+.titlebar {
+    position: relative;
+    z-index: var(--layer-titlebar);
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--titlebar-height);
+    padding-inline: var(--space-2);
+    background: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+    user-select: none;
+}
+
+.titlebar-logo {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.titlebar-controls {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.titlebar-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 26px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    transition:
+        background var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+}
+
+.titlebar-button:hover {
+    background: var(--color-raised);
+    color: var(--color-accent);
+}
+
+.titlebar-button--close:hover {
+    background: var(--color-danger);
+    color: var(--color-text-on-accent);
+}
