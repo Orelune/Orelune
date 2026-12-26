@@ -1,0 +1,56 @@
+/* CHAT LAYOUT ----------------------------------------------------------------------------------------------------------------------------------- */
+.chat-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--space-2);
+    overflow: hidden;
+    background: var(--color-bg);
+}
+
+.chat-layout--resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+/* RESIZE HANDLE --------------------------------------------------------------------------------------------------------------------------------- */
+.resize-handle {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: var(--space-2);
+    cursor: col-resize;
+    touch-action: none;
+    outline: none;
+}
+
+.resize-handle::before {
+    content: "";
+    width: 2px;
+    height: 7%;
+    min-height: 28px;
+    max-height: 64px;
+    background: var(--color-border-strong);
+    border-radius: 999px;
+    transition:
+        background var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.resize-handle:hover::before,
+.resize-handle:focus-visible::before {
+    background: var(--color-accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 60%, transparent);
+    transform: scaleY(1.2);
+}
+
+.resize-handle--active::before,
+.resize-handle--active:hover::before {
+    background: var(--color-accent-hover);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent-hover) 70%, transparent);
+    transform: scaleY(1.35);
+}

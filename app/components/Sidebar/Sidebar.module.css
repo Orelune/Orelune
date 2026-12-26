@@ -1,0 +1,12 @@
+/* SIDEBAR --------------------------------------------------------------------------------------------------------------------------------------- */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--sidebar-width);
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--color-surface);
+    border: var(--border-width) solid color-mix(in srgb, var(--color-border) 65%, transparent);
+    border-radius: var(--radius-lg);
+}

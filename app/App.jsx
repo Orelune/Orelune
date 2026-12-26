@@ -5,6 +5,9 @@ import { useCallback, useState } from "react"
 import Titlebar from "./components/Titlebar/Titlebar.jsx"
 import SplashScreen from "./components/SplashScreen/SplashScreen.jsx"
 
+// LAYOUTS -----------------------------------------------------------------------------------------------------------------------------------------|
+import ChatLayout from "./layout/ChatLayout/ChatLayout.jsx"
+
 // APPLICATION -------------------------------------------------------------------------------------------------------------------------------------|
 export default function App() {
     const [showSplash, setShowSplash] = useState(true)
@@ -16,7 +19,7 @@ export default function App() {
                 <Titlebar />
 
                 <main className = "app-content">
-                    {/* app layout */}
+                    <ChatLayout />
                 </main>
             </div>
 

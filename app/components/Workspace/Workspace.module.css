@@ -1,0 +1,12 @@
+/* WORKSPACE ------------------------------------------------------------------------------------------------------------------------------------- */
+.workspace {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    background: color-mix(in srgb, var(--color-surface) 48%, var(--color-bg));
+    border: var(--border-width) solid color-mix(in srgb, var(--color-border) 65%, transparent);
+    border-radius: var(--radius-lg);
+}
