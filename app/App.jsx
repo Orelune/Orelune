@@ -15,7 +15,10 @@ export default function App() {
         <>
             <div className = "app-shell" inert = {showSplash}>
                 <Titlebar />
-                <ChatLayout />
+
+                <main className = "app-content">
+                    <ChatLayout />
+                </main>
             </div>
 
             {showSplash && <SplashScreen onComplete = {hideSplash} />}

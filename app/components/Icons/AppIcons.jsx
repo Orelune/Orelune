@@ -1,10 +1,10 @@
 // SHARED FRAME ------------------------------------------------------------------------------------------------------------------------------------|
-function Icon({ children }) {
+function Icon({ children, size = 12, viewBox = "0 0 12 12" }) {
     return (
         <svg
-            width = "12"
-            height = "12"
-            viewBox = "0 0 12 12"
+            width = {size}
+            height = {size}
+            viewBox = {viewBox}
             fill = "none"
             stroke = "currentColor"
             strokeWidth = "1.2"
@@ -47,6 +47,25 @@ export function CloseIcon() {
     return (
         <Icon>
             <path d = "M2.5 2.5l7 7M9.5 2.5l-7 7" />
+        </Icon>
+    )
+}
+
+// SIDEBAR ICONS -----------------------------------------------------------------------------------------------------------------------------------|
+export function SidebarIcon() {
+    return (
+        <Icon size = {16} viewBox = "0 0 16 16">
+            <rect x = "1" y = "1" width = "14" height = "14" rx = "2.4" />
+            <path d = "M6.2 1.3v13.4M11 5.3 8.8 8l2.2 2.7" />
+        </Icon>
+    )
+}
+
+export function SidebarExpandIcon() {
+    return (
+        <Icon size = {16} viewBox = "0 0 16 16">
+            <rect x = "1" y = "1" width = "14" height = "14" rx = "2.4" />
+            <path d = "M6.2 1.3v13.4M9 5.3 11.2 8 9 10.7" />
         </Icon>
     )
 }
