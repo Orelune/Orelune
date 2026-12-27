@@ -9,6 +9,9 @@ default-members = ["core"]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.100.0"
+description = "An extensible AI workspace for conversations, models, and intelligent agents."
+repository = "https://github.com/Orelune/Orelune"
+license = "MIT"
 
 # SHARED DEPENDENCIES ------------------------------------------------------------------------------------------------------------------------------|
 [workspace.dependencies]

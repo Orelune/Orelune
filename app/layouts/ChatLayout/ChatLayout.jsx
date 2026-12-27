@@ -13,6 +13,8 @@ const DEFAULT_SIDEBAR_WIDTH = 260
 const COLLAPSED_SIDEBAR_WIDTH = 56
 const MIN_SIDEBAR_WIDTH = 180
 const MAX_SIDEBAR_WIDTH = 440
+const WIDTH_STORAGE_KEY = "orelune.sidebar-width"
+const COLLAPSED_STORAGE_KEY = "orelune.sidebar-collapsed"
 
 // HELPERS -----------------------------------------------------------------------------------------------------------------------------------------|
 function getMaxWidth() {
@@ -23,11 +25,19 @@ function clampWidth(width, maxWidth) {
     return Math.round(Math.min(Math.max(width, MIN_SIDEBAR_WIDTH), maxWidth))
 }
 
+function loadWidth() {
+    return Number(localStorage.getItem(WIDTH_STORAGE_KEY)) || DEFAULT_SIDEBAR_WIDTH
+}
+
+function loadCollapsed() {
+    return localStorage.getItem(COLLAPSED_STORAGE_KEY) === "true"
+}
+
 // LAYOUT ------------------------------------------------------------------------------------------------------------------------------------------|
 export default function ChatLayout({ sidebar, children }) {
-    const [preferredWidth, setPreferredWidth] = useState(DEFAULT_SIDEBAR_WIDTH)
+    const [preferredWidth, setPreferredWidth] = useState(loadWidth)
     const [maxWidth, setMaxWidth] = useState(getMaxWidth)
-    const [collapsed, setCollapsed] = useState(false)
+    const [collapsed, setCollapsed] = useState(loadCollapsed)
     const [resizing, setResizing] = useState(false)
     const dragRef = useRef(null)
 
@@ -40,6 +50,16 @@ export default function ChatLayout({ sidebar, children }) {
 
         return () => window.removeEventListener("resize", syncMaxWidth)
     }, [])
+
+    useEffect(() => {
+        if (!resizing) {
+            localStorage.setItem(WIDTH_STORAGE_KEY, String(preferredWidth))
+        }
+    }, [preferredWidth, resizing])
+
+    useEffect(() => {
+        localStorage.setItem(COLLAPSED_STORAGE_KEY, String(collapsed))
+    }, [collapsed])
 
     const resizeTo = (width) => setPreferredWidth(clampWidth(width, maxWidth))
 
@@ -79,6 +99,14 @@ export default function ChatLayout({ sidebar, children }) {
         else if (event.key === "ArrowRight") {
             event.preventDefault()
             resizeTo(sidebarWidth + step)
+        }
+        else if (event.key === "Home") {
+            event.preventDefault()
+            resizeTo(MIN_SIDEBAR_WIDTH)
+        }
+        else if (event.key === "End") {
+            event.preventDefault()
+            resizeTo(maxWidth)
         }
     }
 

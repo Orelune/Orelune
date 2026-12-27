@@ -11,6 +11,7 @@
     },
 
     "app": {
+        "appDirectoriesOverride": "$DATA/Orelune",
         "windows": [
             {
                 "label": "main",
