@@ -17,6 +17,7 @@
                 "title": "Orelune",
                 "width": 1200,
                 "height": 800,
+                "backgroundColor": "#140E0B",
                 "minHeight": 600,
                 "minWidth": 800,
                 "center": true,

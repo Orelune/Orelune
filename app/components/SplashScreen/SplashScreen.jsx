@@ -115,13 +115,16 @@ export default function SplashScreen({ duration = DEFAULT_DURATION_MS, onComplet
     const [exiting, setExiting] = useState(false)
 
     useEffect(() => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        const splashDuration = reducedMotion ? 0 : duration
+
         const exitTimer = setTimeout(() => {
             setExiting(true)
-        }, duration)
+        }, splashDuration)
 
         const doneTimer = setTimeout(() => {
             onComplete?.()
-        }, duration + EXIT_DURATION_MS)
+        }, splashDuration + (reducedMotion ? 0 : EXIT_DURATION_MS))
 
         return () => {
             clearTimeout(exitTimer)
