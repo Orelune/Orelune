@@ -2,6 +2,7 @@
 import styles from "./Sidebar.module.css"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
+import { SettingsButton } from "../Buttons/Buttons.jsx"
 import { SidebarExpandIcon, SidebarIcon } from "../Icons/AppIcons.jsx"
 
 // CONFIG ------------------------------------------------------------------------------------------------------------------------------------------|
@@ -12,7 +13,7 @@ const APP_NAME = APP_INFO.name
 const LOGO_SRC = `${import.meta.env.BASE_URL}logo.svg`
 
 // SIDEBAR -----------------------------------------------------------------------------------------------------------------------------------------|
-export default function Sidebar({ children, width, collapsed, resizing, onToggle }) {
+export default function Sidebar({ children, width, collapsed, resizing, onToggle, onOpenSettings }) {
     const sidebarClass = [
         styles.sidebar,
         collapsed && styles["sidebar--collapsed"],
@@ -23,6 +24,7 @@ export default function Sidebar({ children, width, collapsed, resizing, onToggle
 
     return (
         <aside className = {sidebarClass} style = {{ width }}>
+            {/* Sidebar header */}
             <header className = {styles["sidebar-header"]}>
                 <span className = {styles["sidebar-title"]} aria-hidden = {collapsed}>{APP_NAME}</span>
 
@@ -48,7 +50,15 @@ export default function Sidebar({ children, width, collapsed, resizing, onToggle
 
             <div className = {styles["sidebar-divider"]} aria-hidden = "true" />
 
+            {/* Sidebar content */}
             <div className = {styles["sidebar-content"]}>{children}</div>
+
+            {/* Sidebar footer */}
+            <div className = {styles["sidebar-divider"]} aria-hidden = "true" />
+            
+            <footer className = {styles["sidebar-footer"]}>
+                <SettingsButton onClick = {onOpenSettings} />
+            </footer>
         </aside>
     )
 }

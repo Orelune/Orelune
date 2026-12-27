@@ -1,0 +1,68 @@
+/* OVERLAY --------------------------------------------------------------------------------------------------------------------------------------- */
+.overlay {
+    position: fixed;
+    inset: var(--titlebar-height) 0 0;
+    z-index: var(--layer-modal);
+    display: grid;
+    place-items: center;
+    background: var(--color-overlay);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* PANEL ----------------------------------------------------------------------------------------------------------------------------------------- */
+.panel {
+    position: relative;
+    display: flex;
+    width: min(1080px, calc(100vw - 4rem));
+    height: min(760px, calc(100vh - var(--titlebar-height) - 4rem));
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+/* CATEGORIES ------------------------------------------------------------------------------------------------------------------------------------ */
+.panel-sidebar {
+    flex-shrink: 0;
+    width: 230px;
+    overflow: auto;
+    padding: var(--space-4) var(--space-3);
+    background: color-mix(in srgb, var(--color-bg) 60%, var(--color-surface));
+}
+
+.panel-title {
+    margin-bottom: var(--space-4);
+    padding-inline: var(--space-2);
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+}
+
+/* CONTENT --------------------------------------------------------------------------------------------------------------------------------------- */
+.panel-content {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    padding: 3.5rem var(--space-8) var(--space-8);
+}
+
+/* CLOSE BUTTON ---------------------------------------------------------------------------------------------------------------------------------- */
+.panel-close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.panel-close:hover {
+    background: var(--color-raised);
+    color: var(--color-text);
+}

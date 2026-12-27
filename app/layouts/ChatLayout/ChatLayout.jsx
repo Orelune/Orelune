@@ -34,7 +34,7 @@ function loadCollapsed() {
 }
 
 // LAYOUT ------------------------------------------------------------------------------------------------------------------------------------------|
-export default function ChatLayout({ sidebar, children }) {
+export default function ChatLayout({ sidebar, children, onOpenSettings }) {
     const [preferredWidth, setPreferredWidth] = useState(loadWidth)
     const [maxWidth, setMaxWidth] = useState(getMaxWidth)
     const [collapsed, setCollapsed] = useState(loadCollapsed)
@@ -129,6 +129,7 @@ export default function ChatLayout({ sidebar, children }) {
                 collapsed = {collapsed}
                 resizing = {resizing}
                 onToggle = {toggleSidebar}
+                onOpenSettings = {onOpenSettings}
             >
                 {sidebar}
             </Sidebar>
