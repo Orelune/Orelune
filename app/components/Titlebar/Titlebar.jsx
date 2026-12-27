@@ -9,7 +9,7 @@ import styles from "./Titlebar.module.css"
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
 import { CloseIcon, MaximizeIcon, MinimizeIcon, RestoreIcon } from "../Icons/AppIcons.jsx"
 
-// COMPONENT ---------------------------------------------------------------------------------------------------------------------------------------|
+// TITLEBAR ----------------------------------------------------------------------------------------------------------------------------------------|
 export default function Titlebar() {
     const [maximized, setMaximized] = useState(false)
     const buttonClass = styles["titlebar-button"]
