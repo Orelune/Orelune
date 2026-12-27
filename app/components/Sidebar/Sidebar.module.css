@@ -1,0 +1,28 @@
+/* SIDEBAR --------------------------------------------------------------------------------------------------------------------------------------- */
+.sidebar {
+    flex: 0 0 var(--sidebar-width);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    overflow: hidden;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.sidebar-header {
+    flex: 0 0 42px;
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.sidebar-content {
+    flex: 1;
+    min-height: 0;
+}
+
+.sidebar-footer {
+    flex: 0 0 44px;
+    border-top: var(--border-width) solid var(--color-border);
+}
