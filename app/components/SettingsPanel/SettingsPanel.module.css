@@ -66,3 +66,36 @@
     background: var(--color-raised);
     color: var(--color-text);
 }
+
+/* ANIMATION ------------------------------------------------------------------------------------------------------------------------------------- */
+.overlay {
+    animation: fade-in var(--duration-normal) var(--ease-out);
+}
+
+.panel {
+    animation: panel-in var(--duration-normal) var(--ease-out);
+}
+
+.overlay--closing {
+    animation: fade-out var(--duration-fast) var(--ease-out) forwards;
+}
+
+.overlay--closing .panel {
+    animation: panel-out var(--duration-fast) var(--ease-out) forwards;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+@keyframes fade-out {
+    to { opacity: 0; }
+}
+
+@keyframes panel-in {
+    from { transform: scale(0.97); }
+}
+
+@keyframes panel-out {
+    to { transform: scale(0.97); }
+}

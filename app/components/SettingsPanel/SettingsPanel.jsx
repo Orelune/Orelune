@@ -1,5 +1,5 @@
 // LIBRARIES ---------------------------------------------------------------------------------------------------------------------------------------|
-import { useEffect, useRef } from "react"
+import { useEffect, useState, useCallback, useRef } from "react"
 
 // STYLES ------------------------------------------------------------------------------------------------------------------------------------------|
 import styles from "./SettingsPanel.module.css"
@@ -10,11 +10,13 @@ import { PanelCloseIcon } from "../Icons/AppIcons.jsx"
 // SETTINGS PANEL ----------------------------------------------------------------------------------------------------------------------------------|
 export default function SettingsPanel({ onClose }) {
     const closeRef = useRef(null)
+    const [closing, setClosing] = useState(false)
+    const close = useCallback(() => setClosing(true), [])
 
     useEffect(() => {
         const handleKeyDown = (event) => {
             if (event.key === "Escape") {
-                onClose()
+                close()
             }
         }
 
@@ -22,16 +24,24 @@ export default function SettingsPanel({ onClose }) {
         window.addEventListener("keydown", handleKeyDown)
 
         return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [onClose])
+    }, [close])
 
     const handlePointerDown = (event) => {
         if (event.target === event.currentTarget) {
-            onClose()
+            close()
         }
     }
 
     return (
-        <div className = {styles.overlay} onPointerDown = {handlePointerDown}>
+        <div
+            className = {closing ? `${styles.overlay} ${styles["overlay--closing"]}` : styles.overlay}
+            onPointerDown = {handlePointerDown}
+            onAnimationEnd = {(event) => {
+                if (closing && event.target === event.currentTarget) {
+                    onClose()
+                }
+            }}
+        >
             <section className = {styles.panel} role = "dialog" aria-modal = "true" aria-labelledby = "settings-title">
                 <aside className = {styles["panel-sidebar"]}>
                     <h2 id = "settings-title" className = {styles["panel-title"]}>Settings</h2>
@@ -46,7 +56,7 @@ export default function SettingsPanel({ onClose }) {
                     type = "button"
                     className = {styles["panel-close"]}
                     aria-label = "Close settings"
-                    onClick = {onClose}
+                    onClick = {close}
                 >
                     <PanelCloseIcon />
                 </button>
