@@ -6,7 +6,8 @@
     min-width: 0;
     min-height: 0;
     overflow: hidden;
-    background: color-mix(in srgb, var(--color-surface) 48%, var(--color-bg));
-    border: var(--border-width) solid color-mix(in srgb, var(--color-border) 65%, transparent);
-    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border-top: var(--border-width) solid color-mix(in srgb, var(--color-border) 65%, transparent);
+    border-left: var(--border-width) solid color-mix(in srgb, var(--color-border) 65%, transparent);
+    border-top-left-radius: var(--radius-lg);
 }

@@ -48,14 +48,10 @@ export default function Sidebar({ children, width, collapsed, resizing, onToggle
                 </button>
             </header>
 
-            <div className = {styles["sidebar-divider"]} aria-hidden = "true" />
-
             {/* Sidebar content */}
             <div className = {styles["sidebar-content"]}>{children}</div>
 
             {/* Sidebar footer */}
-            <div className = {styles["sidebar-divider"]} aria-hidden = "true" />
-            
             <footer className = {styles["sidebar-footer"]}>
                 <SettingsButton onClick = {onOpenSettings} />
             </footer>

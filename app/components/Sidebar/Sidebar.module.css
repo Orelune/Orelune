@@ -5,9 +5,6 @@
     flex-shrink: 0;
     min-height: 0;
     overflow: hidden;
-    background: var(--color-surface);
-    border: var(--border-width) solid color-mix(in srgb, var(--color-border) 65%, transparent);
-    border-radius: var(--radius-lg);
     transition: width var(--duration-normal) var(--ease-out);
 }
 
@@ -22,21 +19,19 @@
     justify-content: space-between;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4);
-    transition:
-        padding var(--duration-normal) var(--ease-out),
-        gap var(--duration-normal) var(--ease-out);
+    padding: var(--space-2) 12px;
+    transition: gap var(--duration-normal) var(--ease-out);
 }
 
 .sidebar--collapsed .sidebar-header {
     gap: 0;
-    padding-inline: 11px;
 }
 
 .sidebar-title {
     flex: 1;
     min-width: 0;
     overflow: hidden;
+    padding-left: 7px;
     color: var(--color-text);
     font-family: var(--font-display);
     font-size: 1.125rem;
@@ -71,14 +66,6 @@
     color: var(--color-text);
 }
 
-.sidebar-divider {
-    flex-shrink: 0;
-    height: var(--border-width);
-    margin-inline: var(--space-3);
-    background: color-mix(in srgb, var(--color-border) 85%, transparent);
-    border-radius: 999px;
-}
-
 /* CONTENT --------------------------------------------------------------------------------------------------------------------------------------- */
 .sidebar-content {
     flex: 1;
@@ -93,7 +80,7 @@
 /* FOOTER ---------------------------------------------------------------------------------------------------------------------------------------- */
 .sidebar-footer {
     flex-shrink: 0;
-    padding: var(--space-2) 11px var(--space-3);
+    padding: var(--space-2) 12px var(--space-3);
 }
 
 /* COLLAPSED TEXT -------------------------------------------------------------------------------------------------------------------------------- */
@@ -101,6 +88,7 @@
     opacity: 0;
     transform: translateX(-6px);
     pointer-events: none;
+    padding-left: 0;
     transition:
         opacity var(--duration-fast) var(--ease-out),
         transform var(--duration-fast) var(--ease-out);
