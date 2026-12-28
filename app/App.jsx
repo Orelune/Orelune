@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 // COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
 import Titlebar from "./components/Titlebar/Titlebar.jsx"
-import ChatLayout from "./layouts/ChatLayout/ChatLayout.jsx"
+import AppLayout from "./layouts/AppLayout/AppLayout.jsx"
 import SplashScreen from "./components/SplashScreen/SplashScreen.jsx"
 import SettingsPanel from "./components/SettingsPanel/SettingsPanel.jsx"
 
@@ -33,7 +33,7 @@ export default function App() {
                 <Titlebar />
 
                 <main className = "app-content" inert = {showSettings}>
-                    <ChatLayout onOpenSettings = {openSettings} />
+                    <AppLayout onOpenSettings = {openSettings} />
                 </main>
 
                 {showSettings && <SettingsPanel onClose = {closeSettings} />}

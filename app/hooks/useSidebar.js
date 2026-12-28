@@ -1,13 +1,6 @@
 // LIBRARIES ---------------------------------------------------------------------------------------------------------------------------------------|
 import { useEffect, useRef, useState } from "react"
 
-// STYLES ------------------------------------------------------------------------------------------------------------------------------------------|
-import styles from "./ChatLayout.module.css"
-
-// COMPONENTS --------------------------------------------------------------------------------------------------------------------------------------|
-import Sidebar from "../../components/Sidebar/Sidebar.jsx"
-import Workspace from "../../components/Workspace/Workspace.jsx"
-
 // CONSTANTS ---------------------------------------------------------------------------------------------------------------------------------------|
 const DEFAULT_SIDEBAR_WIDTH = 260
 const COLLAPSED_SIDEBAR_WIDTH = 56
@@ -33,8 +26,8 @@ function loadCollapsed() {
     return localStorage.getItem(COLLAPSED_STORAGE_KEY) === "true"
 }
 
-// LAYOUT ------------------------------------------------------------------------------------------------------------------------------------------|
-export default function ChatLayout({ sidebar, children, onOpenSettings }) {
+// HOOK --------------------------------------------------------------------------------------------------------------------------------------------|
+export default function useSidebar() {
     const [preferredWidth, setPreferredWidth] = useState(loadWidth)
     const [maxWidth, setMaxWidth] = useState(getMaxWidth)
     const [collapsed, setCollapsed] = useState(loadCollapsed)
@@ -91,66 +84,33 @@ export default function ChatLayout({ sidebar, children, onOpenSettings }) {
 
     const handleKeyDown = (event) => {
         const step = event.shiftKey ? 32 : 16
+        const targets = {
+            ArrowLeft: sidebarWidth - step,
+            ArrowRight: sidebarWidth + step,
+            Home: MIN_SIDEBAR_WIDTH,
+            End: maxWidth
+        }
 
-        if (event.key === "ArrowLeft") {
+        if (event.key in targets) {
             event.preventDefault()
-            resizeTo(sidebarWidth - step)
-        }
-        else if (event.key === "ArrowRight") {
-            event.preventDefault()
-            resizeTo(sidebarWidth + step)
-        }
-        else if (event.key === "Home") {
-            event.preventDefault()
-            resizeTo(MIN_SIDEBAR_WIDTH)
-        }
-        else if (event.key === "End") {
-            event.preventDefault()
-            resizeTo(maxWidth)
+            resizeTo(targets[event.key])
         }
     }
 
-    const layoutClass = resizing
-        ? `${styles["chat-layout"]} ${styles["chat-layout--resizing"]}`
-        : styles["chat-layout"]
-
-    const handleClass = [
-        styles["resize-handle"],
-        resizing && styles["resize-handle--active"],
-        collapsed && styles["resize-handle--hidden"]
-    ]
-        .filter(Boolean)
-        .join(" ")
-
-    return (
-        <div className = {layoutClass}>
-            <Sidebar
-                width = {collapsed ? COLLAPSED_SIDEBAR_WIDTH : sidebarWidth}
-                collapsed = {collapsed}
-                resizing = {resizing}
-                onToggle = {toggleSidebar}
-                onOpenSettings = {onOpenSettings}
-            >
-                {sidebar}
-            </Sidebar>
-
-            <div
-                className = {handleClass}
-                role = "separator"
-                aria-orientation = "vertical"
-                aria-label = "Resize sidebar"
-                aria-valuemin = {MIN_SIDEBAR_WIDTH}
-                aria-valuemax = {maxWidth}
-                aria-valuenow = {sidebarWidth}
-                tabIndex = {0}
-                onPointerDown = {handlePointerDown}
-                onPointerMove = {handlePointerMove}
-                onLostPointerCapture = {stopResizing}
-                onDoubleClick = {() => setPreferredWidth(DEFAULT_SIDEBAR_WIDTH)}
-                onKeyDown = {handleKeyDown}
-            />
-
-            <Workspace>{children}</Workspace>
-        </div>
-    )
+    return {
+        collapsed,
+        resizing,
+        width: collapsed ? COLLAPSED_SIDEBAR_WIDTH : sidebarWidth,
+        toggleSidebar,
+        handleProps: {
+            "aria-valuemin": MIN_SIDEBAR_WIDTH,
+            "aria-valuemax": maxWidth,
+            "aria-valuenow": sidebarWidth,
+            onPointerDown: handlePointerDown,
+            onPointerMove: handlePointerMove,
+            onLostPointerCapture: stopResizing,
+            onDoubleClick: () => setPreferredWidth(DEFAULT_SIDEBAR_WIDTH),
+            onKeyDown: handleKeyDown
+        }
+    }
 }
