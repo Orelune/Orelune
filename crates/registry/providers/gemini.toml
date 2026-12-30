@@ -1,0 +1,110 @@
+# REGISTRY RULES -----------------------------------------------------------------------------------------------------------------------------------|
+# 1. One file per provider, named <provider id>.toml.
+# 2. Group models by what they produce: [[text.models]], [[image.models]], and so on.
+# 3. Models in the same category have the same fields, in the same order, across all providers.
+# 4. Never drop a field. Use "none" or [] if unsupported, "unknown" or 0 if unpublished.
+# 5. Capabilities are "yes", "no" or "unknown". Access is "free", "freemium", "paid" or "trial".
+# 6. Use exact API model IDs and official sources. Never guess a value.
+# 7. No prices or user preferences here. Enable/disable belongs in user settings.
+# 8. Update verified_on whenever the file is checked. Remove models once they're shut down.
+
+# PROVIDER -----------------------------------------------------------------------------------------------------------------------------------------|
+[provider]
+id = "gemini"
+name = "Google Gemini"
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+api_key_env = "GEMINI_API_KEY"
+verified_on = "2026-12-29"
+
+# TEXT MODELS --------------------------------------------------------------------------------------------------------------------------------------|
+[[text.models]]
+id = "gemini-4-carbon"
+name = "Gemini 4 Carbon"
+description = "Strongest reasoning for long and complex tasks"
+access = "paid"
+released = "2026-11-10"
+knowledge_cutoff = "2026-03"
+license = "proprietary"
+total_parameters_billions = 0
+active_parameters_billions = 0
+context_tokens = 1048576
+max_output_tokens = 65536
+input = ["text", "image", "audio", "video", "pdf"]
+output = ["text"]
+reasoning = "yes"
+reasoning_levels = ["low", "medium", "high"]
+reasoning_default = "medium"
+tool_calling = "yes"
+structured_output = "yes"
+sampling = "unknown"
+temperature = 0.0
+top_p = 0.0
+
+[[text.models]]
+id = "gemini-4-neon"
+name = "Gemini 4 Neon"
+description = "Deep reasoning with faster task completion"
+access = "paid"
+released = "2026-11-18"
+knowledge_cutoff = "unknown"
+license = "proprietary"
+total_parameters_billions = 0
+active_parameters_billions = 0
+context_tokens = 1048576
+max_output_tokens = 65536
+input = ["text", "image", "audio", "video", "pdf"]
+output = ["text"]
+reasoning = "yes"
+reasoning_levels = ["low", "medium", "high", "xhigh"]
+reasoning_default = "high"
+tool_calling = "yes"
+structured_output = "yes"
+sampling = "unknown"
+temperature = 0.0
+top_p = 0.0
+
+[[text.models]]
+id = "gemini-helium"
+name = "Gemini Helium"
+description = "Fast and efficient for coding and documents"
+access = "freemium"
+released = "2026-12-18"
+knowledge_cutoff = "2026-03"
+license = "proprietary"
+total_parameters_billions = 0
+active_parameters_billions = 0
+context_tokens = 1048576
+max_output_tokens = 65536
+input = ["text", "image", "audio", "video", "pdf"]
+output = ["text"]
+reasoning = "yes"
+reasoning_levels = ["minimal", "low", "medium", "high", "xhigh"]
+reasoning_default = "high"
+tool_calling = "yes"
+structured_output = "yes"
+sampling = "fixed"
+temperature = 1.0
+top_p = 0.95
+
+[[text.models]]
+id = "gemini-4-hydrogen"
+name = "Gemini 4 Hydrogen"
+description = "Everyday coding and agent tasks"
+access = "freemium"
+released = "2026-11-12"
+knowledge_cutoff = "unknown"
+license = "proprietary"
+total_parameters_billions = 0
+active_parameters_billions = 0
+context_tokens = 1048576
+max_output_tokens = 65536
+input = ["text", "image", "audio", "video", "pdf"]
+output = ["text"]
+reasoning = "yes"
+reasoning_levels = ["low", "medium", "high", "xhigh"]
+reasoning_default = "high"
+tool_calling = "yes"
+structured_output = "yes"
+sampling = "unknown"
+temperature = 0.0
+top_p = 0.0
